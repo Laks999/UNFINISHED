@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNFINISHED</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="login">
+    <div class="avatar">♪</div>
+    <h1 id="loginAlbum"></h1>
+    <form id="loginForm">
+      <input id="nombre" type="text" placeholder="Escribe tu nombre" maxlength="24" autocomplete="nickname" required>
+      <button aria-label="Entrar">→</button>
+    </form>
+    <p>Sin contraseña. Solo queremos saber quién eres.</p>
+  </section>
+
+  <!-- ESCRITORIO -->
+  <main id="escritorio" hidden>
+    <header class="menubar">
+      <nav id="menus"></nav>
+      <span><span id="usuario"></span> <button id="salir">Salir</button> <span id="reloj"></span></span>
+    </header>
+
+    <button id="carpeta" class="icono">
+      <svg viewBox="0 0 204 168" aria-hidden="true">
+        <path fill="#4a86cf" d="M0 14Q0 0 14 0H70q8 0 13 7l7 9q4 4 10 4h90q14 0 14 14v30H0z"/>
+        <rect y="33" width="204" height="135" rx="14" fill="url(#g)"/>
+        <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#78aef0"/><stop offset="1" stop-color="#4482d4"/></linearGradient></defs>
+      </svg>
+      <span id="nombreCarpeta"></span>
+    </button>
+
+    <!-- VENTANA FINDER -->
+    <div id="ventana" class="ventana" hidden>
+      <div class="titulo">
+        <div class="semaforo">
+          <button class="rojo" aria-label="Cerrar"></button>
+          <button class="amarillo" aria-label="Minimizar"></button>
+          <button class="verde" aria-label="Maximizar"></button>
+        </div>
+        <span id="tituloVentana"></span>
+      </div>
+      <div class="cuerpo">
+        <div class="lista">
+          <div class="cabecera"><span>Nombre</span><span>Reacciones</span></div>
+          <ul id="canciones"></ul>
+        </div>
+        <section id="detalle"></section>
+      </div>
+      <div class="reproductor">
+        <button id="ant" aria-label="Anterior">⏮</button>
+        <button id="play" aria-label="Reproducir">▶</button>
+        <button id="sig" aria-label="Siguiente">⏭</button>
+        <span id="sonando">Elige una canción</span>
+        <span id="t1">0:00</span>
+        <input id="barra" type="range" value="0" min="0" max="100" step="0.1" aria-label="Progreso">
+        <span id="t2">0:00</span>
+      </div>
+    </div>
+  </main>
+
+  <div id="aviso" role="status" hidden></div>
+  <audio id="audio" preload="metadata"></audio>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
